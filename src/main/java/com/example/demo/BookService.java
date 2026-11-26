@@ -1,0 +1,31 @@
+package com.example.demo;
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class BookService {
+
+    private final BookRepository bookRepository;
+
+    public BookService (BookRepository bookRepository){
+        this.bookRepository = bookRepository;
+    }
+
+    public String createBook(String bookName, Integer bookPages){
+        BookEntity existingBook = bookRepository.findByNameAndPages(bookName, bookPages);
+
+        if(existingBook == null){
+            BookEntity newBook = BookEntity.builder()
+                    .name(bookName)
+                    .pages(bookPages)
+                    .build();
+            bookRepository.save(newBook);
+
+            return "Le livre a bien été créé";
+        }
+        else {
+            return "Le livre existe déja";
+        }
+    }
+
+}
